@@ -1,65 +1,123 @@
 # AI Digital Safety Coach
 
-A scam-prevention chatbot that helps users reason through suspicious messages, calls, emails, and links.
+AI-powered scam prevention assistant that helps users evaluate suspicious emails, texts, calls, links, and messages.
 
-Example:
+The application combines Retrieval-Augmented Generation (RAG), vector search, and cybersecurity knowledge retrieval to provide structured safety recommendations and explain potential scam indicators.
 
-User: "I received a text saying my bank account was locked"
+Built to demonstrate AI integration, cybersecurity workflows, vector databases, and full-stack development.
 
-Coach: "Likely phishing. Reasons: urgent account-lock language, request to click or verify credentials, and mismatch with normal bank communication patterns. Do not click the link. Open your bank app or call the number on your card."
+---
 
-## MVP
+## Features
 
-- Chat interface for suspicious messages.
-- RAG pipeline using a cybersecurity knowledge base.
-- Vector search with Pinecone.
-- FastAPI backend for chat and ingestion.
-- React frontend for the user experience.
-- Structured safety responses:
-  - verdict
-  - confidence
-  - reasons
-  - recommended actions
-  - source snippets
+- Chat interface for suspicious messages
+- RAG-powered cybersecurity knowledge retrieval
+- Pinecone vector search integration
+- Structured safety responses
+- Explainable scam reasoning
+- Source-backed recommendations
+- FastAPI backend + React frontend
+
+Safety responses include:
+
+- Verdict
+- Confidence score
+- Reasons
+- Recommended actions
+- Source snippets
+
+---
+
+## Example
+
+**User Input**
+
+> "I received a text saying my bank account was locked."
+
+**AI Response**
+
+> Likely phishing. Indicators include urgent account-lock language, pressure to verify credentials, and communication patterns inconsistent with typical banking notifications. Avoid clicking links and instead open your banking app directly or call the number on your card.
+
+---
+
+## Tech Stack
+
+### Frontend
+- React
+- Vite
+
+### Backend
+- FastAPI
+- Python
+
+### AI + Retrieval
+- LangChain
+- OpenAI API
+- Pinecone
+- Retrieval-Augmented Generation (RAG)
+
+---
 
 ## Architecture
 
 ```text
 React UI
-  -> FastAPI /chat
-    -> LangChain retriever
-      -> Pinecone vector DB
-        -> Cybersecurity knowledge base chunks
-    -> OpenAI chat model
-  <- Structured scam-safety response
+    |
+    v
+FastAPI /chat
+    |
+    +--> LangChain Retriever
+              |
+              +--> Pinecone Vector Database
+              |
+              +--> Cybersecurity Knowledge Base
+    |
+    +--> OpenAI Chat Model
+    |
+    v
+Structured Safety Response
 ```
+
+---
 
 ## Project Structure
 
 ```text
 backend/
-  app/
-    main.py              FastAPI routes
-    rag.py               LangChain, OpenAI, Pinecone RAG logic
-    schemas.py           API request/response models
-    knowledge_base/      Seed cybersecurity content
-  scripts/
-    ingest.py            Loads knowledge base into Pinecone
+    app/
+        main.py
+        rag.py
+        schemas.py
+        knowledge_base/
+
+    scripts/
+        ingest.py
+
 frontend/
-  src/
-    App.jsx              Chat UI
-    App.css              Interface styling
+    src/
+        App.jsx
+        App.css
 ```
 
-## Setup
+---
 
-1. Copy the environment template:
+## Installation
+
+Clone repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/ai-digital-safety-coach.git
+
+cd ai-digital-safety-coach
+```
+
+Create environment file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-2. Fill in:
+Add credentials:
 
 ```text
 OPENAI_API_KEY=
@@ -67,103 +125,113 @@ PINECONE_API_KEY=
 PINECONE_INDEX_NAME=
 ```
 
-3. Install backend dependencies:
+---
+
+## Backend Setup
+
+Create virtual environment:
 
 ```powershell
 cd backend
+
 python -m venv .venv
+
 .venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-4. Ingest the seed cybersecurity knowledge base:
+Load cybersecurity knowledge:
 
 ```powershell
 python scripts/ingest.py
 ```
 
-5. Run the backend:
+Start backend:
 
 ```powershell
 uvicorn app.main:app --reload --port 8000
 ```
 
-6. Install and run the frontend:
+---
+
+## Frontend Setup
 
 ```powershell
-cd ..\frontend
+cd ../frontend
+
 npm install
+
 npm run dev
 ```
 
-Open the Vite URL, usually `http://localhost:5173`.
-
-## Product Direction
-
-Useful next features:
-
-- URL inspection with domain age, punycode, redirects, and known-bad reputation signals.
-- Screenshot or email-header upload.
-- User education cards after each answer.
-- Region-specific fraud reporting guidance.
-- A "safe reply" generator that helps users respond without revealing personal data.
-- Admin UI for reviewing and updating knowledge base articles.
-
-## Publish To GitHub
-
-Create a public GitHub repository named `ai-digital-safety-coach`, then run:
-
-```powershell
-git init
-git add .
-git commit -m "Initial AI Digital Safety Coach"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/ai-digital-safety-coach.git
-git push -u origin main
-```
-
-Do not commit `.env`. It contains private API keys and is ignored by `.gitignore`.
-
-## Deploy For Hiring Managers
-
-Use two services:
-
-- Backend: Render, Railway, or Fly.io.
-- Frontend: Vercel or Netlify.
-
-Backend settings:
+Open the Vite development URL:
 
 ```text
-Root directory: backend
-Build command: pip install -r requirements.txt
-Start command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+http://localhost:5173
 ```
 
-Backend environment variables:
+---
+
+## Environment Variables
 
 ```text
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4.1-mini
+
 PINECONE_API_KEY=
-PINECONE_INDEX_NAME=ai-safety-coach
-FRONTEND_ORIGIN=https://your-frontend-url
+PINECONE_INDEX_NAME=
+
+VITE_API_URL=
 ```
 
-Frontend settings:
+---
+
+## Future Improvements
+
+- URL inspection and domain reputation analysis
+- Screenshot or email-header uploads
+- Interactive cybersecurity education cards
+- Region-specific fraud reporting guidance
+- Safe-reply generation
+- Admin dashboard for updating knowledge articles
+- Browser extension support
+
+---
+
+## Deployment
+
+Frontend:
+
+- Vercel
+- Netlify
+
+Backend:
+
+- Render
+- Railway
+- Fly.io
+
+Backend start command:
 
 ```text
-Root directory: frontend
-Build command: npm run build
-Output directory: dist
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
-Frontend environment variables:
+---
 
-```text
-VITE_API_URL=https://your-backend-url
-```
+## Why This Project Matters
 
-After deployment, share both links:
+This project simulates real-world scam detection workflows by combining cybersecurity knowledge retrieval with AI-generated explanations.
 
-- GitHub repository: shows your code, architecture, and README.
-- Live app: lets hiring managers test the safety coach directly.
+The architecture separates retrieval, reasoning, and response generation so the system can evolve independently and support additional safety signals in production environments.
+
+---
+
+## License
+
+MIT
